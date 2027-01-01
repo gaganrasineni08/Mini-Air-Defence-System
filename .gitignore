@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+target_*.jpg
+manual_*.jpg
+.DS_Store

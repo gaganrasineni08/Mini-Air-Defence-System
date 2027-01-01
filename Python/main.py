@@ -35,16 +35,17 @@ Auto Turret Fired Successfully
 Time: {current_time}
 """
 
-    url = f"https://api.telegram.org//sendMessage"
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     data = {
-        "chat_id": 8013272467,
+        "chat_id": CHAT_ID,
         "text": message
     }
 
     try:
 
-        requests.post(url, data=data)
+        resp = requests.post(url, data=data, timeout=10)
+        resp.raise_for_status()
 
         print("Telegram Alert Sent")
 
@@ -71,11 +72,13 @@ def send_telegram_photo(image_path):
                 "caption": "📸 TARGET CAPTURED"
             }
 
-            requests.post(
+            resp = requests.post(
                 url,
                 files=files,
-                data=data
+                data=data,
+                timeout=10
             )
+            resp.raise_for_status()
 
         print("Target Image Sent")
 
