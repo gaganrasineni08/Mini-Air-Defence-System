@@ -35,10 +35,10 @@ Auto Turret Fired Successfully
 Time: {current_time}
 """
 
-    url = f"https://api.telegram.org//sendMessage"
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     data = {
-        "chat_id": 8013272467,
+        "chat_id": CHAT_ID,
         "text": message
     }
 
